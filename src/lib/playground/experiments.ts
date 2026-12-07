@@ -1,5 +1,13 @@
 import type { IconType } from "react-icons";
-import { FaBrain, FaCube, FaFeatherAlt, FaSearch, FaSignature, FaTint } from "react-icons/fa";
+import {
+  FaBrain,
+  FaCube,
+  FaFeatherAlt,
+  FaMusic,
+  FaSearch,
+  FaSignature,
+  FaTint,
+} from "react-icons/fa";
 
 // The playground menu, sitemap and llms.txt are all driven by this list:
 // adding an experiment is one entry here, a route, and its messages.
@@ -53,6 +61,13 @@ export const EXPERIMENTS: readonly Experiment[] = [
     icon: FaCube,
     tone: "bg-sage text-on-sage",
     created: "2026-11",
+  },
+  {
+    slug: "synth",
+    messageKey: "synth",
+    icon: FaMusic,
+    tone: "bg-moss text-on-moss",
+    created: "2026-12",
   },
 ];
 

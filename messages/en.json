@@ -288,6 +288,78 @@
     "endless": "The camera never actually moves. The field streams toward it, and each slice of cubes that passes behind the camera is carried to the far end of the tunnel, where the fog hides the jump. A click picks a new axis, x, y or z in either direction. The camera swings round to it while every cube is blown outward on its own path, tumbling, then settles into a fresh tunnel along the new heading.",
     "whyThree": "Built with three.js, loaded only on this page. All of the cubes are one instanced mesh, so the whole tunnel is a single draw call, and it follows the site theme. With reduced motion on, it starts paused."
   },
+  "Synth": {
+    "createdOn": "Created {date}",
+    "back": "Playground",
+    "title": "Rust Synth",
+    "intro": "A polyphonic synthesizer and step sequencer written in Rust, compiled to WebAssembly and run on your browser's audio thread. Every sample you hear is computed by it.",
+    "start": "Start sound",
+    "starting": "Starting audio…",
+    "unsupported": "This browser can't run AudioWorklet or WebAssembly, so the synth can't play here.",
+    "loadError": "The synth could not be started in this browser.",
+    "canvasLabel": "An oscilloscope tracing the synth's waveform over its frequency spectrum, with a row of sixteen marks for the sequencer's steps along the bottom.",
+    "hint": "Sound starts when you press Play or a key. Turn your volume down first.",
+    "presets": {
+      "label": "Presets",
+      "pluck": "Pluck",
+      "bass": "Acid bass",
+      "pad": "Pad",
+      "bell": "Bells"
+    },
+    "play": "Play",
+    "stop": "Stop",
+    "randomize": "Random pattern",
+    "clear": "Clear",
+    "tempo": "Tempo",
+    "gate": "Note length",
+    "scale": "Scale",
+    "scales": {
+      "minorPentatonic": "Minor pentatonic",
+      "majorPentatonic": "Major pentatonic",
+      "dorian": "Dorian",
+      "major": "Major"
+    },
+    "waveA": "Oscillator A",
+    "waveB": "Oscillator B",
+    "waves": {
+      "saw": "Saw",
+      "square": "Square",
+      "triangle": "Triangle",
+      "sine": "Sine"
+    },
+    "groups": {
+      "osc": "Oscillators",
+      "filter": "Filter",
+      "amp": "Amp envelope",
+      "fx": "Delay and output"
+    },
+    "params": {
+      "detune": "Detune B",
+      "mix": "B level",
+      "cutoff": "Cutoff",
+      "resonance": "Resonance",
+      "envAmount": "Envelope amount",
+      "filterDecay": "Envelope decay",
+      "attack": "Attack",
+      "decay": "Decay",
+      "sustain": "Sustain",
+      "release": "Release",
+      "delayMix": "Delay mix",
+      "delayTime": "Delay time",
+      "delayFeedback": "Feedback",
+      "volume": "Volume"
+    },
+    "sequencer": "Sequencer",
+    "cell": "Step {step}, {note}",
+    "sequencerHint": "Click squares to add notes. Each column is a sixteenth note and each row a note of the scale.",
+    "keyboard": "Keyboard",
+    "keyboardHint": "Play with the mouse, a finger, or your computer keyboard: A to ; are the white keys and W, E, T, Y, U, O, P the black ones.",
+    "voices": "Voices sounding",
+    "stepLabel": "Step",
+    "howItWorks": "Each of the eight voices mixes two band-limited oscillators, a saw, square, triangle or sine, with the second one detuned for width. The mix goes through a resonant low-pass filter, a trapezoidal state-variable design that stays stable even with the cutoff swept fast, and an envelope opens the filter at the start of every note. A second envelope shapes the volume, then the voices are summed, gently saturated and sent through a ping-pong delay.",
+    "sequencerNote": "The sequencer runs inside the audio code too, counting samples, so every step starts on the exact sample it should instead of whenever a JavaScript timer gets around to it. That's why it keeps steady time even if the page is busy.",
+    "whyWasm": "The Rust module runs inside an AudioWorklet, which gives it 128 samples to fill about 375 times a second on a dedicated audio thread. It's a plain C ABI with no dependencies and allocates all its memory up front, so it never pauses to grow memory mid-block. JavaScript only passes along your notes and slider moves, and copies each finished block to the speakers."
+  },
   "Playground": {
     "createdOn": "Created {date}",
     "eyebrow": "Lab",
@@ -317,6 +389,10 @@
       "cubes": {
         "title": "Endless Cubes",
         "description": "A camera gliding in a straight line through a tunnel of cubes that never stop rearranging. Built with three.js, and it never ends."
+      },
+      "synth": {
+        "title": "Rust Synth",
+        "description": "A polyphonic synthesizer and step sequencer in Rust, running on the browser's audio thread in an AudioWorklet. Play it with your keyboard."
       }
     }
   },

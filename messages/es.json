@@ -288,6 +288,78 @@
     "endless": "En realidad la cámara nunca se mueve. El campo fluye hacia ella, y cada capa de cubos que pasa por detrás se lleva al extremo lejano del túnel, donde la niebla oculta el salto. Un clic elige un nuevo eje, x, y o z, en cualquier sentido. La cámara gira hacia él mientras cada cubo sale despedido por su propio camino, dando vueltas, y luego se asienta en un túnel nuevo a lo largo del nuevo rumbo.",
     "whyThree": "Hecho con three.js, que solo se carga en esta página. Todos los cubos son una única malla instanciada, así que el túnel entero es una sola llamada de dibujo, y sigue el tema del sitio. Con movimiento reducido, empieza en pausa."
   },
+  "Synth": {
+    "createdOn": "Creado en {date}",
+    "back": "Parque de juegos",
+    "title": "Sintetizador en Rust",
+    "intro": "Un sintetizador polifónico con secuenciador por pasos, escrito en Rust, compilado a WebAssembly y ejecutado en el hilo de audio del navegador. Calcula cada muestra que escuchas.",
+    "start": "Activar sonido",
+    "starting": "Iniciando el audio…",
+    "unsupported": "Este navegador no admite AudioWorklet o WebAssembly, así que el sintetizador no puede sonar aquí.",
+    "loadError": "No se pudo iniciar el sintetizador en este navegador.",
+    "canvasLabel": "Un osciloscopio que traza la forma de onda del sintetizador sobre su espectro, con una fila de dieciséis marcas abajo para los pasos del secuenciador.",
+    "hint": "El sonido empieza al pulsar Reproducir o una tecla. Baja el volumen antes.",
+    "presets": {
+      "label": "Ajustes",
+      "pluck": "Pulsado",
+      "bass": "Bajo ácido",
+      "pad": "Colchón",
+      "bell": "Campanas"
+    },
+    "play": "Reproducir",
+    "stop": "Detener",
+    "randomize": "Patrón aleatorio",
+    "clear": "Borrar",
+    "tempo": "Tempo",
+    "gate": "Duración de nota",
+    "scale": "Escala",
+    "scales": {
+      "minorPentatonic": "Pentatónica menor",
+      "majorPentatonic": "Pentatónica mayor",
+      "dorian": "Dórica",
+      "major": "Mayor"
+    },
+    "waveA": "Oscilador A",
+    "waveB": "Oscilador B",
+    "waves": {
+      "saw": "Sierra",
+      "square": "Cuadrada",
+      "triangle": "Triangular",
+      "sine": "Senoidal"
+    },
+    "groups": {
+      "osc": "Osciladores",
+      "filter": "Filtro",
+      "amp": "Envolvente de volumen",
+      "fx": "Eco y salida"
+    },
+    "params": {
+      "detune": "Desafinación de B",
+      "mix": "Nivel de B",
+      "cutoff": "Corte",
+      "resonance": "Resonancia",
+      "envAmount": "Cantidad de envolvente",
+      "filterDecay": "Caída de envolvente",
+      "attack": "Ataque",
+      "decay": "Caída",
+      "sustain": "Sostenido",
+      "release": "Liberación",
+      "delayMix": "Mezcla de eco",
+      "delayTime": "Tiempo de eco",
+      "delayFeedback": "Realimentación",
+      "volume": "Volumen"
+    },
+    "sequencer": "Secuenciador",
+    "cell": "Paso {step}, {note}",
+    "sequencerHint": "Haz clic en los cuadros para añadir notas. Cada columna es una semicorchea y cada fila una nota de la escala.",
+    "keyboard": "Teclado",
+    "keyboardHint": "Toca con el ratón, un dedo o el teclado del ordenador: de la A al ; son las teclas blancas y W, E, T, Y, U, O, P las negras.",
+    "voices": "Voces sonando",
+    "stepLabel": "Paso",
+    "howItWorks": "Cada una de las ocho voces mezcla dos osciladores de banda limitada, de sierra, cuadrada, triangular o senoidal, con el segundo algo desafinado para dar amplitud. La mezcla pasa por un filtro paso bajo resonante, un diseño de variables de estado trapezoidal que sigue estable aunque el corte se mueva rápido, y una envolvente abre el filtro al empezar cada nota. Otra envolvente da forma al volumen; después se suman las voces, se saturan suavemente y pasan por un eco ping-pong.",
+    "sequencerNote": "El secuenciador también vive en el código de audio y cuenta muestras, así que cada paso empieza en la muestra exacta en lugar de cuando un temporizador de JavaScript tenga ocasión. Por eso mantiene el tempo aunque la página esté ocupada.",
+    "whyWasm": "El módulo de Rust corre dentro de un AudioWorklet, que le pide 128 muestras unas 375 veces por segundo en un hilo de audio propio. Expone una ABI de C sin dependencias y reserva toda su memoria al principio, así que nunca se detiene a ampliarla a mitad de un bloque. JavaScript solo le pasa tus notas y movimientos de controles, y copia cada bloque terminado a los altavoces."
+  },
   "Playground": {
     "createdOn": "Creado en {date}",
     "eyebrow": "Laboratorio",
@@ -317,6 +389,10 @@
       "cubes": {
         "title": "Cubos sin fin",
         "description": "Una cámara que avanza en línea recta por un túnel de cubos que no dejan de reorganizarse. Hecho con three.js, y no termina nunca."
+      },
+      "synth": {
+        "title": "Sintetizador en Rust",
+        "description": "Un sintetizador polifónico con secuenciador por pasos en Rust, que corre en el hilo de audio del navegador dentro de un AudioWorklet. Tócalo con el teclado."
       }
     }
   },

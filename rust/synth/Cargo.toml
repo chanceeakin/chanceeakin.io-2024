@@ -1,0 +1,17 @@
+[package]
+name = "synth"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+# No dependencies on purpose: the module exposes a plain C ABI, so it can be
+# instantiated inside an AudioWorklet without wasm-bindgen glue.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
